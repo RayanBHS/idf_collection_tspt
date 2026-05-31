@@ -1,0 +1,928 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap');
+
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: 'Outfit', sans-serif;
+
+  /* Color system */
+  --bg-base: #F0F0F0; /* Light grey background */
+  --bg-dark-blue: #01017b;
+  --bg-dark-blue-hover: #02029c;
+  --bg-search: #00004c; /* Very dark blue for search box */
+  --text-primary: #ffffff; /* Text inside accordion cards remains white */
+  --text-secondary: rgba(255, 255, 255, 0.85);
+  --text-muted: rgba(255, 255, 255, 0.65);
+  
+  --success: #10b981;
+  --success-glow: rgba(16, 185, 129, 0.25);
+  
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.18);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.25);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-full: 9999px;
+  
+  --transition-fast: 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #f4f4f6; /* Outer page grey background */
+  color: #1a1a24;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden; /* Prevent body scroll, layout scroll only */
+  height: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* App Simulator Frame (Centering, mobile dimensions, flat white container) */
+.app-container {
+  max-width: 480px;
+  margin: 0 auto;
+  height: 100%;
+  height: 100dvh;
+  background-color: var(--bg-base); /* Pure white background #FFFFFF */
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden; /* Critical to prevent floating menu scrolling out */
+}
+
+/* Logo IDF Mobilités (centered, detouré/flat transparent background) with animated background glow */
+.idfm-logo-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 0 24px 0;
+  width: 100%;
+}
+
+.idfm-logo {
+  position: relative;
+  z-index: 2; /* Sits above the blobs */
+  width: 170px;
+  height: 170px;
+  object-fit: contain;
+  border-radius: 38px;
+  background-color: #5cc5ed; /* Light blue backfill, matching the icon color */
+  box-shadow: 0 6px 18px rgba(92, 197, 237, 0.35);
+}
+
+/* Base style for the glowing blobs behind the logo (Gemini-like) */
+.glow-blob {
+  position: absolute;
+  width: 320px; /* Increased size for a wider glow */
+  height: 320px;
+  border-radius: 50%;
+  filter: blur(75px); /* Increased blur for a super smooth fade without sharp edges */
+  opacity: 0.85; /* Higher opacity to make it 5x more pronounced */
+  z-index: 1; /* Sits behind the logo */
+  pointer-events: none;
+}
+
+.glow-blue {
+  background: radial-gradient(circle, rgba(92, 197, 237, 0.95) 0%, rgba(92, 197, 237, 0) 70%);
+  top: -40px;
+  left: 10%;
+  animation: float-blue 10s ease-in-out infinite; /* Sped up from 16s to 10s for more active movement */
+}
+
+.glow-purple {
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.8) 0%, rgba(168, 85, 247, 0) 70%);
+  bottom: -60px;
+  right: 10%;
+  animation: float-purple 12s ease-in-out infinite; /* Sped up from 20s to 12s */
+}
+
+.glow-pink {
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.8) 0%, rgba(236, 72, 153, 0) 70%);
+  top: -20px;
+  right: 25%;
+  animation: float-pink 9s ease-in-out infinite; /* Sped up from 14s to 9s */
+}
+
+/* Animations for the blobs to shift, rotate, and scale dynamically */
+@keyframes float-blue {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate(60px, -30px) scale(1.25) rotate(45deg); /* Larger displacement and rotation */
+  }
+  66% {
+    transform: translate(-40px, 35px) scale(0.85) rotate(-45deg);
+  }
+  100% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes float-purple {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate(-45px, 45px) scale(0.8) rotate(-60deg);
+  }
+  66% {
+    transform: translate(50px, -25px) scale(1.3) rotate(60deg);
+  }
+  100% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes float-pink {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate(35px, 50px) scale(1.15) rotate(90deg);
+  }
+  100% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+}
+
+/* Accordion Wrapper */
+.accordions-list {
+  position: relative; /* Create stacking context */
+  z-index: 5; /* Forces the accordions to render ABOVE the floating background glow */
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* Reduced from 12px for compact design */
+  margin-top: auto; /* Ergonomic layout: pushes accordions close to user's thumb at bottom */
+  padding-bottom: 24px;
+}
+
+/* Accordion Item and Header */
+.accordion-item {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  background-color: var(--bg-dark-blue);
+}
+
+.accordion-header {
+  width: 100%;
+  padding: 12px 16px; /* Reduced padding from 16px 20px */
+  background-color: var(--bg-dark-blue);
+  color: #ffffff;
+  border: none;
+  font-family: var(--font-display);
+  font-size: 20px; /* Reduced from 22px */
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  outline: none;
+  transition: background-color var(--transition-fast);
+}
+
+.accordion-header:hover {
+  background-color: var(--bg-dark-blue-hover);
+}
+
+.accordion-arrow {
+  font-size: 16px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  transition: transform var(--transition-normal);
+}
+
+.accordion-arrow.open {
+  transform: rotate(180deg);
+}
+
+.accordion-body {
+  background-color: var(--bg-dark-blue);
+  padding: 0 8px 12px 8px; /* Reduced padding to stretch cards to edges */
+  display: flex;
+  flex-direction: column;
+  gap: 6px; /* Reduced gap between cards from 10px to 6px */
+  max-height: 52vh;
+  overflow-y: auto;
+}
+
+/* Inline search inside Accordion (custom mockup styling) */
+.accordion-search {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--bg-dark-blue);
+  padding: 4px 0 10px 0;
+}
+
+.accordion-search-input {
+  width: 100%;
+  padding: 11px 12px 11px 36px;
+  background-color: var(--bg-search); /* Light blue-black color */
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-sm);
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.accordion-search-input:focus {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.accordion-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.accordion-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 17px;
+  color: rgba(255, 255, 255, 0.4);
+  width: 16px;
+  height: 16px;
+}
+
+/* Line Item Card (70% background opacity set inline) */
+.line-card {
+  display: grid;
+  grid-template-columns: 72px 1fr 38px; /* Expanded badge column to support larger rectangular shapes */
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px; /* Reduced paddings from 12px for a tighter, compact look */
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: transform var(--transition-fast);
+  cursor: pointer;
+  user-select: none;
+}
+
+.line-card:active {
+  transform: scale(0.99);
+}
+
+/* Badges Base */
+.line-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-align: center;
+  font-size: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  width: 46px; /* Increased from 42px */
+  height: 46px; /* Increased from 42px */
+  border-radius: 12px;
+  line-height: 1;
+}
+
+.line-badge.metro {
+  border-radius: 50%;
+  width: 42px; /* Proportional circle */
+  height: 42px;
+  font-size: 16px;
+}
+
+/* RATP Bus Badge rectangular styling (enlarged) */
+.line-badge.bus {
+  width: 66px; /* Enlarged from 56px */
+  height: 38px; /* Enlarged from 32px */
+  border-radius: 8px; /* Curved corners */
+  font-size: 15px;
+}
+
+/* Text elements inside line cards - forced white text */
+.line-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0; /* Ensures truncation works */
+}
+
+/* First terminus text styling - same size and weight as secondary */
+.terminus-text {
+  color: #ffffff; /* White text for contrast */
+  font-size: 13.5px;
+  font-weight: 500; /* Regular/Medium weight */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.35;
+}
+
+/* Second terminus text styling - same size, weight, and opacity as primary */
+.terminus-text.secondary {
+  color: #ffffff; /* Pure white text with 100% opacity */
+  font-size: 13.5px;
+  font-weight: 500; /* Regular/Medium weight */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.35;
+}
+
+/* Operator text styling - strict single line constraint */
+.operator-text {
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 500;
+  margin-top: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap; /* Forced single line */
+  overflow: hidden; /* Hide overflow */
+  text-overflow: ellipsis; /* Add dots if too long */
+}
+
+/* Mockup Checkbox design */
+.mockup-checkbox {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 3.5px solid var(--success);
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.mockup-checkbox.checked {
+  background-color: var(--success);
+  box-shadow: 0 0 8px var(--success-glow);
+}
+
+.checkbox-tick {
+  width: 14px;
+  height: 8px;
+  border-left: 3px solid #ffffff;
+  border-bottom: 3px solid #ffffff;
+  transform: rotate(-45deg) translate(1px, -1.5px);
+}
+
+/* Fixed Overlay Navigation Bar */
+.nav-pill-container {
+  position: absolute;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  pointer-events: none; /* Let clicks pass through outside the bar */
+  z-index: 100; /* Stays above everything */
+}
+
+.nav-pill {
+  pointer-events: auto; /* Handle clicks on the bar itself */
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 90%;
+  background: rgba(225, 230, 240, 0.85); /* Light grey-blue base translucent */
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 8px 12px;
+  border-radius: 99px;
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.18);
+}
+
+.nav-pill-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 4px 0;
+  border: none;
+  background: transparent;
+  color: #000000; /* Black text for inactive items as requested */
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+  transition: all var(--transition-fast);
+  gap: 3px;
+}
+
+/* Icon style */
+.nav-icon {
+  width: 22px;
+  height: 22px;
+  color: #000000; /* Black icon color for inactive */
+}
+
+/* Active State Colors */
+.nav-pill-item.active {
+  color: #00a2ff; /* Light blue text for active item */
+}
+
+.nav-pill-item.active .nav-icon {
+  color: #00a2ff; /* Light blue icon for active item */
+}
+
+/* Tab scrollable area (takes whole screen minus space for floating menu) */
+.tab-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden; /* Prevent horizontal scrolling caused by glowing blobs */
+  padding: 0 16px 110px 16px; /* High bottom padding to prevent items covered by menu */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Construction screen */
+.construction-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 16px;
+  text-align: center;
+  padding: 40px;
+}
+
+.construction-text {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+/* Custom scrollbars inside accordion */
+.accordion-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.accordion-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 99px;
+}
+
+/* History Screen Title */
+.history-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  margin: 20px 4px 12px 4px;
+  color: #1e293b;
+}
+
+.history-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: #64748b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Utility Classes (Tailwind-like fallback) */
+.flex {
+  display: flex;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.justify-end {
+  justify-content: flex-end;
+}
+.items-center {
+  align-items: center;
+}
+.relative {
+  position: relative;
+}
+.absolute {
+  position: absolute;
+}
+.right-0 {
+  right: 0;
+}
+.w-full {
+  width: 100%;
+}
+.text-left {
+  text-align: left;
+}
+.text-xs {
+  font-size: 12px;
+}
+.text-xl {
+  font-size: 20px;
+}
+.text-white {
+  color: #ffffff;
+}
+.text-slate-800 {
+  color: #1e293b;
+}
+.text-slate-500 {
+  color: #64748b;
+}
+.font-bold {
+  font-weight: 700;
+}
+.font-medium {
+  font-weight: 500;
+}
+.select-none {
+  user-select: none;
+}
+.overflow-hidden {
+  overflow: hidden;
+}
+.mt-1 {
+  margin-top: 4px;
+}
+.mt-1\.5 {
+  margin-top: 6px;
+}
+.mt-2 {
+  margin-top: 8px;
+}
+.mt-4 {
+  margin-top: 16px;
+}
+.mt-5 {
+  margin-top: 20px;
+}
+.mb-4 {
+  margin-bottom: 16px;
+}
+.m-0 {
+  margin: 0;
+}
+.pr-4 {
+  padding-right: 16px;
+}
+.space-y-2 > * + * {
+  margin-top: 8px;
+}
+.gap-2 {
+  gap: 8px;
+}
+.gap-1\.5 {
+  gap: 6px;
+}
+.text-success {
+  color: var(--success);
+}
+.whitespace-nowrap {
+  white-space: nowrap;
+}
+.truncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.py-2\.5 {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.bg-white\/5 {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+.hover\:bg-white\/10:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+.border {
+  border-width: 1px;
+  border-style: solid;
+}
+.border-white\/10 {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.rounded-lg {
+  border-radius: var(--radius-sm);
+}
+.rounded-xl {
+  border-radius: var(--radius-md);
+}
+.text-center {
+  text-align: center;
+}
+.py-3 {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.py-1 {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+.transition-all {
+  transition: all var(--transition-normal);
+}
+.transition-colors {
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+.shadow-sm {
+  box-shadow: var(--shadow-sm);
+}
+.shadow-lg {
+  box-shadow: var(--shadow-lg);
+}
+.z-50 {
+  z-index: 50;
+}
+.text-\[10px\] {
+  font-size: 10px;
+}
+.text-\[11px\] {
+  font-size: 11px;
+}
+.text-white\/75 {
+  color: rgba(255, 255, 255, 0.75);
+}
+.ml-2 {
+  margin-left: 8px;
+}
+
+/* Modal Detail Popup styling */
+.modal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(13, 14, 18, 0.7); /* Deep dark premium overlay */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+  animation: fadeIn 0.25s ease-out;
+}
+
+.modal-card {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  max-width: 410px;
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border-radius: var(--radius-lg);
+  padding: 24px 18px 24px 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  color: #ffffff;
+  gap: 16px;
+  overflow: hidden;
+  border-width: 1px;
+  border-style: solid;
+  animation: scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.close-x {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: rgba(255, 255, 255, 0.85);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  z-index: 10;
+}
+
+.close-x:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  transform: scale(1.1);
+}
+
+.modal-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 32%;
+  gap: 12px;
+  text-align: center;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  padding-right: 12px;
+}
+
+.modal-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+}
+
+.modal-badge.metro {
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+}
+
+.modal-badge.bus {
+  width: 76px;
+  height: 42px;
+  border-radius: 8px;
+  font-size: 18px;
+}
+
+.modal-operator {
+  font-size: 9px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.3;
+}
+
+.modal-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 68%;
+  padding-left: 4px;
+}
+
+.modal-termini {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.modal-terminus {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #ffffff;
+  word-wrap: break-word;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.modal-terminus.secondary {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.modal-date {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(0, 0, 0, 0.25);
+  padding: 4px 8px;
+  border-radius: 6px;
+  align-self: flex-start;
+  margin-top: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Samsung One UI spacious header styles */
+.history-header {
+  padding: 70px 24px 10px 24px; /* Giant top padding to give signature Samsung breathing room */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.history-main-title {
+  font-family: var(--font-display);
+  font-size: 38px; /* Slightly larger, extremely clean and spaced */
+  font-weight: 800; /* Bold Samsung-style typography */
+  text-align: center;
+  color: #000000;
+  letter-spacing: 0.06em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.sort-container-row {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  margin-top: 42px; /* Massive Samsung breathing space between title and action buttons */
+  margin-bottom: 12px;
+}
+
+/* TRIER sorting button and dropdown styles */
+.sort-btn-simple {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 32px;
+  background-color: #01017b;
+  color: #ffffff;
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+  letter-spacing: 0.05em;
+}
+
+.sort-btn-simple:hover {
+  background-color: #02029c;
+  transform: translateY(-1px);
+}
+
+.sort-dropdown {
+  position: absolute;
+  right: 0;
+  margin-top: 8px;
+  width: 176px;
+  background-color: #00004c;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  z-index: 150;
+  overflow: hidden;
+  padding: 4px 0;
+  animation: dropdownFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sort-option {
+  width: 100%;
+  text-align: left;
+  padding: 10px 16px;
+  font-size: 12px;
+  color: #ffffff;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  outline: none;
+}
+
+.sort-option:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.sort-option.font-bold {
+  font-weight: 700;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Animations for modal */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes dropdownFadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}

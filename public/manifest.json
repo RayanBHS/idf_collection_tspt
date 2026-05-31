@@ -1,0 +1,24 @@
+{
+  "short_name": "Super IDF",
+  "name": "Super IDF Transport Tracker",
+  "description": "Suivez et cochez les lignes de transport d'Île-de-France Mobilités déjà empruntées.",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": ".",
+  "background_color": "#0d0e12",
+  "theme_color": "#0055c8",
+  "display": "standalone",
+  "orientation": "portrait"
+}
